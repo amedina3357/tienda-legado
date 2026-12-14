@@ -21,6 +21,7 @@ Este repositorio es el proyecto de práctica de la capacitación sobre agentes d
 git clone https://github.com/amedina3357/tienda-legado.git
 cd tienda-legado
 npm install        # instala las dependencias (solo la primera vez)
+cp .env.example .env   # crea su .env local con valores de mentira (solo la primera vez)
 npm test           # corre las pruebas automatizadas
 npm start          # levanta el servidor en http://localhost:3000
 ```
@@ -28,6 +29,8 @@ npm start          # levanta el servidor en http://localhost:3000
 - Abran `http://localhost:3000` en el navegador para usar la tienda.
 - Para detener el servidor: `Ctrl+C` en la terminal.
 - Para usar otro puerto: `PORT=4000 npm start`. Para ver cada petición en la consola: `DEBUG=1 npm start`.
+- En Windows (PowerShell) el paso del `.env` es `Copy-Item .env.example .env`.
+- El `.env` tiene solo valores falsos, la app no lo necesita para funcionar y nunca se sube al repositorio (está en `.gitignore`).
 - Cada vez que se reinicia el servidor, el stock vuelve a los valores de `data/products.json` y la lista de pedidos queda vacía.
 
 Al correr `npm test` deberían ver, al final, algo como:
@@ -185,6 +188,10 @@ Las pruebas están en `tests/` y usan el corredor nativo de Node.js (`node:test`
 npm test                              # todas las pruebas
 node --test tests/pricing.test.js     # un solo archivo
 ```
+
+### Integración continua
+
+Cada `push` y cada pull request corren `npm test` automáticamente en GitHub Actions (`.github/workflows/pruebas.yml`). El resultado aparece como un check verde o rojo junto al commit.
 
 ## Volver al estado inicial
 
