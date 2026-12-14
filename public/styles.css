@@ -1,0 +1,28 @@
+/* estilos viejos, no hay preprocesador */
+body { font-family: Arial, Helvetica, sans-serif; margin: 0; background: #fafafa; color: #222; }
+header { background: #34495e; color: #fff; padding: 10px 20px; }
+header h1 { margin: 0; font-size: 22px; display: inline-block; }
+header nav { float: right; margin-top: 4px; }
+header a { color: #fff; }
+main { display: flex; gap: 20px; padding: 20px; }
+#catalogo, #pedidos { flex: 3; }
+#carrito { flex: 2; background: #fff; border: 1px solid #ddd; padding: 15px; align-self: flex-start; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+.producto { background: #fff; border: 1px solid #ddd; padding: 10px; }
+.producto h4 { margin: 0 0 6px; font-size: 15px; }
+.producto .precio { font-weight: bold; color: #27ae60; }
+.producto .agotado { color: #c0392b; font-size: 13px; }
+.producto button { margin-top: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+td, th { padding: 4px; border-bottom: 1px solid #eee; text-align: left; }
+#resumen { margin-top: 10px; }
+#resumen .total { font-weight: bold; font-size: 18px; margin-top: 6px; }
+form label { display: block; margin-bottom: 6px; }
+form input { width: 100%; box-sizing: border-box; }
+#mensaje { font-weight: bold; }
+.ok { color: #27ae60; }
+.error { color: #c0392b; }
+.pedido { background: #fff; border: 1px solid #ddd; padding: 10px; margin-bottom: 10px; }
+.estado-cancelado { color: #c0392b; }
+.estado-enviado { color: #2980b9; }
+footer { text-align: center; color: #888; font-size: 12px; padding: 20px; }

@@ -1,0 +1,17 @@
+{
+  "name": "tienda-legado",
+  "version": "1.4.2",
+  "description": "Tienda en línea (sistema legado): API con Express y frontend estático",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

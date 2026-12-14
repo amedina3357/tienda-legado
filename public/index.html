@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tienda Legado</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Tienda Legado</h1>
+    <nav>
+      <a href="#" id="nav-catalogo">Catálogo</a> |
+      <a href="#" id="nav-pedidos">Mis pedidos</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Catálogo -->
+    <section id="catalogo">
+      <h2>Productos</h2>
+      <div class="filtros">
+        <select id="filtro-categoria">
+          <option value="">Todas las categorías</option>
+          <option value="despensa">Despensa</option>
+          <option value="hogar">Hogar</option>
+          <option value="accesorios">Accesorios</option>
+        </select>
+      </div>
+      <div id="lista-productos" class="grid"></div>
+    </section>
+
+    <!-- Carrito -->
+    <aside id="carrito">
+      <h2>Carrito</h2>
+      <table id="tabla-carrito">
+        <thead><tr><th>Producto</th><th>Cant.</th><th>Total</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="carrito-vacio">Tu carrito está vacío.</p>
+      <div id="resumen">
+        <div>Subtotal: <span id="r-subtotal">$0.00</span></div>
+        <div>Descuento: <span id="r-descuento">$0.00</span></div>
+        <div>Envío: <span id="r-envio">$0.00</span></div>
+        <div class="total">Total: <span id="r-total">$0.00</span></div>
+      </div>
+
+      <h3>Checkout</h3>
+      <form id="form-checkout">
+        <label>Nombre <input type="text" id="c-nombre" required></label>
+        <label>Correo <input type="email" id="c-email" required></label>
+        <button type="submit">Confirmar pedido</button>
+      </form>
+      <p id="mensaje"></p>
+    </aside>
+
+    <!-- Pedidos -->
+    <section id="pedidos" style="display:none">
+      <h2>Pedidos</h2>
+      <div id="lista-pedidos"></div>
+    </section>
+  </main>
+
+  <footer>Tienda Legado v1.4 &middot; sistema interno</footer>
+  <script src="app.js"></script>
+</body>
+</html>
