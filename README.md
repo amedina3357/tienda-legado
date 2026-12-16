@@ -12,7 +12,7 @@ Este repositorio es el proyecto de práctica de la capacitación sobre agentes d
 
 ## Requisitos
 
-- [Node.js](https://nodejs.org/) 18 o superior (incluye npm). Para comprobarlo: `node --version`.
+- [Node.js](https://nodejs.org/) 18 o superior (incluye npm); se recomienda 20 o superior, porque Node 18 ya no recibe actualizaciones. La integración continua usa Node 22. Para comprobarlo: `node --version`.
 - git.
 
 ## Instalación y uso
@@ -192,7 +192,7 @@ node --test tests/pricing.test.js     # un solo archivo
 npm run test:cobertura                # pruebas + tabla de cobertura (qué líneas ejecutan las pruebas)
 ```
 
-`test:cobertura` usa la cobertura experimental del propio Node.js (sin dependencias extra). Puede mostrar una advertencia de «experimental»: es normal.
+`test:cobertura` usa la cobertura experimental del propio Node.js (sin dependencias extra). Puede mostrar una advertencia de «experimental»: es normal. Requiere Node 18.17 o superior (con versiones anteriores de Node 18 el comando falla); probado con Node 22.
 
 ### Integración continua
 
