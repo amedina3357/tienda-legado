@@ -23,12 +23,13 @@ cd tienda-legado
 npm install        # instala las dependencias (solo la primera vez)
 cp .env.example .env   # crea su .env local con valores de mentira (solo la primera vez)
 npm test           # corre las pruebas automatizadas
-npm start          # levanta el servidor en http://localhost:3000
+npm start          # levanta el servidor en http://localhost:3000 (solo en tu máquina)
 ```
 
-- Abran `http://localhost:3000` en el navegador para usar la tienda.
+- Abran `http://localhost:3000` en el navegador para usar la tienda (si no carga, prueben `http://127.0.0.1:3000`).
 - Para detener el servidor: `Ctrl+C` en la terminal.
 - Para usar otro puerto: `PORT=4000 npm start`. Para ver cada petición en la consola: `DEBUG=1 npm start`.
+- **El servidor escucha solo en tu propia máquina** (`127.0.0.1`): nadie más en la red de la empresa puede abrir tu tienda. Así debe quedar durante el curso. Si algún día necesitaras abrirla a la red, se cambia con la variable `HOST` (por ejemplo `HOST=0.0.0.0 npm start`), pero no lo hagas en la red de la empresa: el proyecto tiene fallos de seguridad a propósito para practicar.
 - En Windows (PowerShell) el paso del `.env` es `Copy-Item .env.example .env`.
 - El `.env` tiene solo valores falsos, la app no lo necesita para funcionar y nunca se sube al repositorio (está en `.gitignore`).
 - Cada vez que se reinicia el servidor, el stock vuelve a los valores de `data/products.json` y la lista de pedidos queda vacía.
@@ -65,6 +66,7 @@ public/             frontend (index.html, app.js, styles.css)
 tests/              pruebas automatizadas (node:test)
 docs/
   backlog.md        solicitudes pendientes del negocio
+  proyecto-final.md plantilla de entrega del proyecto final
 ```
 
 El camino de una petición es: `routes/` → `controllers/` → `services/` → `data/store.js`.
@@ -187,7 +189,10 @@ Las pruebas están en `tests/` y usan el corredor nativo de Node.js (`node:test`
 ```bash
 npm test                              # todas las pruebas
 node --test tests/pricing.test.js     # un solo archivo
+npm run test:cobertura                # pruebas + tabla de cobertura (qué líneas ejecutan las pruebas)
 ```
+
+`test:cobertura` usa la cobertura experimental del propio Node.js (sin dependencias extra). Puede mostrar una advertencia de «experimental»: es normal.
 
 ### Integración continua
 
@@ -204,6 +209,30 @@ git clean -fd       # borra archivos y carpetas nuevos que no estén en git
 ```
 
 `git clean -fd` borra de verdad: revisen antes con `git clean -nd`, que solo muestra lo que borraría.
+
+## Actualizar tu copia antes de una clase
+
+Si el instructor avisa que hay una versión nueva, **no hagas `git pull` sobre tu trabajo**: puede chocar con lo que cambiaste en clases anteriores (tu `CLAUDE.md`, una solicitud del backlog, estilos). Crea una rama nueva a partir de la versión publicada. Tu rama `main`, con tus cambios, queda intacta.
+
+```bash
+git fetch origin
+git switch -c clase-5 origin/main   # usa el número de la clase
+npm install
+npm test
+```
+
+- Los archivos que no están en git (por ejemplo, tu `CLAUDE.md` si no le hiciste commit) pasan a la rama nueva sin cambios.
+- Si `git switch` se niega porque tienes cambios sin guardar en archivos que también cambiaron en la versión nueva, guárdalos primero en una rama propia y vuelve a intentarlo:
+
+  ```bash
+  git switch -c mi-trabajo-clase-anterior
+  git add -A
+  git commit -m "Mi trabajo de la clase anterior"
+  git switch -c clase-5 origin/main
+  ```
+
+  (Alternativa rápida: `git stash` antes de cambiar de rama y `git stash pop` cuando quieras recuperarlos.)
+- Para volver a tu trabajo anterior: `git switch main` (o el nombre de la rama donde lo guardaste).
 
 ## Pendientes conocidos
 

@@ -51,3 +51,79 @@ Preguntas abiertas: ¿qué valores se convierten en variables? ¿Cómo se compru
 > «Si se reinicia el servidor, se pierden los pedidos. Mientras llega la base de datos, que al menos se guarden en un archivo.»
 
 Preguntas abiertas: ¿qué pasa si el archivo está dañado? ¿Las pruebas deben usar un archivo aparte?
+
+## 9. Buscar productos por nombre en la tienda · Marketing · S
+
+> «La API ya busca por nombre (`?q=`), pero en la pantalla no hay dónde escribir. Queremos un buscador en el catálogo.»
+
+Preguntas abiertas: ¿busca mientras se escribe o al pulsar un botón? ¿Se combina con el filtro de categoría?
+
+## 10. Unir líneas repetidas del mismo producto · Bodega · S
+
+> «Si el carrito trae dos líneas del mismo producto, el sistema las controla por separado y a veces vende más de lo que hay.»
+
+Preguntas abiertas: ¿se unen en una sola línea o se rechaza el pedido? ¿Aplica también a la cotización?
+
+## 11. Máximo de unidades por producto · Comercial · S
+
+> «Nadie compra 200 tazas. Queremos un máximo de unidades por producto en cada pedido, configurable.»
+
+Preguntas abiertas: ¿cuál es el máximo? ¿Qué mensaje ve el cliente? ¿Aplica al carrito y al checkout?
+
+## 12. Ver el detalle de un pedido en la pantalla · Atención al cliente · S
+
+> «En "Mis pedidos" solo se ve el total. Necesitamos ver qué productos tiene cada pedido, con cantidades y precios.»
+
+Preguntas abiertas: ¿se abre en la misma página o en otra? ¿Se muestran las fechas de envío o de cancelación?
+
+## 13. Proteger la reposición de stock · Seguridad · M
+
+> «Cualquiera puede reponer stock llamando al endpoint. Que solo funcione si se envía la clave de Bodega.»
+
+Preguntas abiertas: ¿dónde se guarda la clave? ¿Qué responde si falta o es incorrecta? ¿Cómo se prueba sin escribir la clave en las pruebas?
+
+## 14. Ocultar parte del correo en «Mis pedidos» · Legal · S
+
+> «La lista de pedidos muestra el correo completo de cada cliente. Que se vea solo una parte, por ejemplo a***@ejemplo.com.»
+
+Preguntas abiertas: ¿se oculta en la API o solo en la pantalla? ¿Quién necesita ver el correo completo?
+
+## 15. Pedido mínimo · Comercial · S
+
+> «No queremos pedidos de $3. Que el checkout exija un monto mínimo.»
+
+Preguntas abiertas: ¿el mínimo se mide antes o después del descuento? ¿Incluye el envío? ¿Se avisa en el carrito antes de confirmar?
+
+## 16. Mensajes de error claros en la tienda · Atención al cliente · S
+
+> «Cuando algo falla, el cliente ve mensajes técnicos o nada. Queremos mensajes que se entiendan y que digan qué hacer.»
+
+Preguntas abiertas: ¿qué errores son los más comunes? ¿Quién aprueba los textos?
+
+## 17. Exportar pedidos para Contabilidad · Contabilidad · M
+
+> «Necesitamos descargar los pedidos del mes en un archivo que se abra en Excel.»
+
+Preguntas abiertas: ¿qué columnas? ¿Se incluyen los datos del cliente? ¿Quién puede descargarlo?
+
+## 18. Cobertura de pruebas de la API · QA · M
+
+> «Hay endpoints que no tienen ninguna prueba automatizada. Queremos saber cuáles son y cubrir los más importantes.»
+
+Preguntas abiertas: ¿qué endpoints son críticos? ¿Qué casos límite no pueden faltar? ¿Cuál es la meta de cobertura?
+
+## 19. Tienda usable con teclado y lector de pantalla · Diseño · S
+
+> «Un cliente nos dijo que no puede comprar sin mouse. Revisar el carrito y el checkout para que funcionen con teclado y lector de pantalla.»
+
+Preguntas abiertas: ¿qué nivel de accesibilidad pedimos? ¿Cómo se comprueba?
+
+## 20. Documentación de la API · Integraciones · M
+
+> «Otro equipo quiere conectarse a la tienda. Necesitamos documentar cada endpoint con ejemplos de petición y respuesta.»
+
+Preguntas abiertas: ¿en qué formato (Markdown, OpenAPI)? ¿Cómo evitamos que la documentación quede desactualizada?
+
+---
+
+**Para el proyecto final:** elige una solicitud (pueden repetirse entre personas). Las S se pueden terminar en una clase. Las 18 y 20 sirven aunque no programes (QA y PM): el entregable es un plan de pruebas o una documentación verificada contra el código. La plantilla de entrega está en [`proyecto-final.md`](proyecto-final.md).

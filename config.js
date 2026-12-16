@@ -3,6 +3,8 @@
 
 module.exports = {
   PORT: process.env.PORT || 3000,
+  // Solo se escucha en la propia máquina. Para abrirla a la red: HOST=0.0.0.0 npm start
+  HOST: process.env.HOST || '127.0.0.1',
   CURRENCY: 'USD',
 
   // Reglas comerciales (ver README, sección «Reglas de negocio»)
@@ -14,5 +16,9 @@ module.exports = {
   MAX_ITEMS_PER_ORDER: 20,  // líneas distintas por pedido
 
   // legacy: el frontend viejo mandaba "cant" en vez de "quantity"
-  ACCEPT_LEGACY_FIELDS: true
+  ACCEPT_LEGACY_FIELDS: true,
+
+  // Proveedor de pagos. Se dejó aquí "mientras tanto" para la demo con Finanzas.
+  // TODO: leerla de process.env.PAGOS_API_KEY (ver .env.example)
+  PAGOS_API_KEY: 'sk_test_FALSA_tienda_8f3K2qZx71NvB04dWm9R'
 };

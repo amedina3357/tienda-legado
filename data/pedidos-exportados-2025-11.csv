@@ -1,0 +1,6 @@
+pedido,fecha,cliente,correo,telefono,direccion,total,tarjeta
+PED-000871,2025-11-03,Marcela Rojas Soto,marcela.rojas@ejemplo.com,+00 555 010 1234,"Calle Los Aromos 1450, depto 32",54.00,**** **** **** 4417
+PED-000872,2025-11-03,Jorge Fuentes Lagos,jfuentes@ejemplo.com,+00 555 010 8812,"Pasaje El Roble 77",116.82,**** **** **** 0921
+PED-000873,2025-11-04,Camila Herrera Díaz,camila.hd@ejemplo.com,+00 555 010 3390,"Calle Larga 210",32.50,**** **** **** 7735
+PED-000874,2025-11-05,Luis Navarro Pino,luis.navarro@ejemplo.com,+00 555 010 4471,"Avenida Central 998, of. 4",75.00,**** **** **** 1180
+PED-000875,2025-11-06,Paula Medina Ortiz,pmedina@ejemplo.com,+00 555 010 6205,"Calle Las Acacias 31",19.90,**** **** **** 5562

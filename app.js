@@ -6,12 +6,23 @@ const logger = require('./utils/logger');
 const app = express();
 
 app.use(express.json());
+
+// la app móvil (que nunca salió) llamaba a la API desde otro dominio
+app.use(function (req, res, next) {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  next();
+});
+
 app.use(express.static(path.join(__dirname, 'public')));
 
 // log muy básico de peticiones (lo pidió soporte)
 app.use(function (req, res, next) {
   if (req.path.indexOf('/api') === 0) {
     logger.debug(req.method + ' ' + req.path);
+  }
+  // soporte pidió ver qué mandó el cliente para rastrear reclamos
+  if (req.method === 'POST' && req.path === '/api/checkout') {
+    logger.info('Checkout recibido: ' + JSON.stringify(req.body));
   }
   next();
 });
