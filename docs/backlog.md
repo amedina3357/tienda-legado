@@ -124,6 +124,12 @@ Preguntas abiertas: ¿qué nivel de accesibilidad pedimos? ¿Cómo se comprueba?
 
 Preguntas abiertas: ¿en qué formato (Markdown, OpenAPI)? ¿Cómo evitamos que la documentación quede desactualizada?
 
+## 21. Nota de crédito por devolución · Contabilidad · M
+
+> «Cuando un cliente devuelve productos de un pedido que ya se envió, hoy lo anotamos a mano en una hoja de cálculo. Queremos emitir la nota de crédito en el sistema: qué productos y cuántas unidades se devuelven, por cuánto dinero, y que quede registrada en el pedido.»
+
+Preguntas abiertas: ¿solo para pedidos enviados? ¿Se puede devolver una parte del pedido? ¿Se devuelve el costo de envío? Si el pedido tuvo descuento, ¿cuánto se le acredita? ¿Las unidades vuelven al stock? ¿Puede haber varias notas para el mismo pedido?
+
 ---
 
 **Para el proyecto final:** elige una solicitud (pueden repetirse entre personas). Las S se pueden terminar en una clase. Las 18 y 20 sirven aunque no programes (QA y PM): el entregable es un plan de pruebas o una documentación verificada contra el código. La plantilla de entrega está en [`proyecto-final.md`](proyecto-final.md).

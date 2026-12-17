@@ -66,7 +66,10 @@ public/             frontend (index.html, app.js, styles.css)
 tests/              pruebas automatizadas (node:test)
 docs/
   backlog.md        solicitudes pendientes del negocio
+  specs/            especificaciones (plantilla.md y una por solicitud)
   proyecto-final.md plantilla de entrega del proyecto final
+CLAUDE.md           instrucciones del proyecto para Claude Code
+.claude/            configuración de Claude Code del equipo (ver abajo)
 ```
 
 El camino de una petición es: `routes/` → `controllers/` → `services/` → `data/store.js`.
@@ -198,6 +201,23 @@ npm run test:cobertura                # pruebas + tabla de cobertura (qué líne
 
 Cada `push` y cada pull request corren `npm test` automáticamente en GitHub Actions (`.github/workflows/pruebas.yml`). El resultado aparece como un check verde o rojo junto al commit.
 
+## Configuración de Claude Code del equipo (`.claude/`)
+
+Desde la clase 4 el proyecto trae la configuración que se construyó en la clase 3, para que todos partan del mismo punto:
+
+| Archivo | Qué hace |
+|---|---|
+| `CLAUDE.md` | Comandos, cómo está hecho el proyecto y cómo trabajamos (especificación antes de construir). |
+| `.claude/settings.json` | Dos hooks y una regla `deny` para que Claude no lea ni edite `.env`. |
+| `.claude/hooks/correr-pruebas.js` | Hook `PostToolUse`: corre las pruebas después de cada edición y le muestra a Claude las que fallan. |
+| `.claude/hooks/proteger-env.js` | Hook `PreToolUse`: bloquea que Claude edite `.env`. |
+| `.claude/skills/casos-de-prueba/SKILL.md` | Skill `/casos-de-prueba <funcionalidad>`: tabla de casos de prueba a partir de las reglas del README. |
+| `.claude/agents/revisor.md` | Subagente `revisor`, de solo lectura, que revisa código contra las reglas de negocio. |
+
+- **La primera vez que abran Claude en el proyecto** acepten el diálogo de confianza (la opción marcada es «No, exit»: bajen con ↓ hasta «Yes, I trust this folder»). Sin eso, los hooks no corren.
+- Para verlos: `/hooks` (hooks), `/skills` o escribir `/` (skills) y `/agents` (subagentes).
+- Lo personal va en `.claude/settings.local.json` y `CLAUDE.local.md`, que no se suben (están en `.gitignore`).
+
 ## Volver al estado inicial
 
 Si quieren descartar los cambios que hicieron (ustedes o el agente) y empezar de nuevo:
@@ -216,7 +236,7 @@ Si el instructor avisa que hay una versión nueva, **no hagas `git pull` sobre t
 
 ```bash
 git fetch origin
-git switch -c clase-5 origin/main   # usa el número de la clase
+git switch -c clase-4 origin/main   # usa el número de la clase
 npm install
 npm test
 ```
@@ -228,7 +248,7 @@ npm test
   git switch -c mi-trabajo-clase-anterior
   git add -A
   git commit -m "Mi trabajo de la clase anterior"
-  git switch -c clase-5 origin/main
+  git switch -c clase-4 origin/main
   ```
 
   (Alternativa rápida: `git stash` antes de cambiar de rama y `git stash pop` cuando quieras recuperarlos.)
